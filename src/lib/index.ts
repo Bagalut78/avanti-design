@@ -37,3 +37,4 @@ export {
 export { activeNavTarget, navLeaves, type NavTarget } from './nav';
 export { cn } from './cn';
 export { err, ok, type Result } from './result';
+export { appUrlOf, switcherLinks, type AppLink, type AppLinkDef } from './app-links';

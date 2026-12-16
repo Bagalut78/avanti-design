@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { arcPath, linePath } from '@/lib/charts';
 import { AppShell } from './app-shell';
+import { AppSwitcher } from './app-switcher';
 import { Avatar } from './avatar';
 import { Badge } from './badge';
 import { Button } from './button';
@@ -728,5 +729,42 @@ describe('Sidebar und AppShell', () => {
     });
     const drawer = await screen.findByRole('dialog', { name: 'Menü' });
     expect(within(drawer).getByRole('link', { name: 'Übersicht' })).toBeTruthy();
+  });
+});
+
+describe('AppSwitcher', () => {
+  const LINKS = [
+    { id: 'eins', label: 'Eins', description: 'Hier', href: null, current: true },
+    {
+      id: 'zwei',
+      label: 'Zwei',
+      description: 'Dort',
+      href: 'https://zwei.beispiel.example/',
+      current: false,
+    },
+  ];
+
+  it('ohne Einträge kein Knopf', () => {
+    render(<AppSwitcher links={[]} />);
+    expect(screen.queryByRole('button', { name: 'Apps wechseln' })).toBeNull();
+  });
+
+  it('öffnet das Menü: eigene App markiert, andere als Link in neuem Tab', async () => {
+    render(<AppSwitcher links={LINKS} />);
+    act(() => {
+      fireEvent.click(screen.getByRole('button', { name: 'Apps wechseln' }));
+    });
+    const menu = await screen.findByRole('navigation', { name: 'Apps wechseln' });
+    expect(within(menu).getByText('Eins').closest('[aria-current="true"]')).toBeTruthy();
+    expect(within(menu).queryByRole('link', { name: /Eins/ })).toBeNull();
+    const link = within(menu).getByRole('link', { name: /Zwei/ });
+    expect(link.getAttribute('href')).toBe('https://zwei.beispiel.example/');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
+  });
+
+  it('Texte für andere Sprachen', () => {
+    render(<AppSwitcher links={LINKS} label="Cambiar de app" />);
+    expect(screen.getByRole('button', { name: 'Cambiar de app' })).toBeTruthy();
   });
 });

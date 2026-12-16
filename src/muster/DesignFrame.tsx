@@ -1,7 +1,9 @@
 import { ArrowUpRight, LogOut } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { switcherLinks } from '@/lib/app-links';
 import { AppShell } from '@/ui/app-shell';
+import { AppSwitcher } from '@/ui/app-switcher';
 import { DESIGN_PATH, SAMPLE_MENU, navGroupsOf } from './designNav';
 
 const footerLink =
@@ -37,6 +39,26 @@ function Wordmark({ className }: { className: string }) {
   );
 }
 
+/** Beispiel-Produkte für den App-Umschalter; die App liest Adressen aus ihrer Konfiguration. */
+const SAMPLE_APPS = switcherLinks(
+  [
+    { id: 'design', label: 'avanti design', description: 'Bausteine und Regeln' },
+    {
+      id: 'service',
+      label: 'Beispiel-Service',
+      description: 'Fälle und Telefonie',
+      url: 'https://service.beispiel.example',
+    },
+    {
+      id: 'berichte',
+      label: 'Beispiel-Berichte',
+      description: 'Kennzahlen und Abrechnung',
+      url: 'https://berichte.beispiel.example',
+    },
+  ],
+  'design',
+);
+
 /** Sprunglink zum Inhalt (erstes Element im Tab-Weg). */
 function SkipLink() {
   return (
@@ -64,7 +86,12 @@ export function DesignFrame({ children }: { children: ReactNode }) {
       <AppShell
         groups={groups}
         currentPath={path}
-        brand={<Wordmark className="font-display text-[19px] leading-[22px] text-white" />}
+        brand={
+          <div className="flex items-center justify-between gap-2">
+            <Wordmark className="font-display text-[19px] leading-[22px] text-white" />
+            <AppSwitcher links={SAMPLE_APPS} />
+          </div>
+        }
         mobileBrand={<Wordmark className="font-display text-[17px] leading-5 text-white" />}
         renderLink={({ to, className, children: label, onClick, ...rest }) => (
           <a

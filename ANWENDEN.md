@@ -165,3 +165,24 @@ drückbare Elemente tragen `ds-press`. Eigene Übergänge nur mit den Tokens (`e
 Fertig, wenn `grep -rn "transition-all\|animate-pulse\|animate-spin" src` nichts mehr findet,
 Tastaturaktionen sich nicht bewegen und mit „Bewegung reduzieren“ im System Zahlen sofort auf dem
 Endwert und Grafiken sofort fertig stehen.
+
+## 8. App-Umschalter (wenn die App zu einer Produktfamilie gehört)
+
+```sh
+npx shadcn@latest add Bagalut78/avanti-design/app-switcher
+```
+
+Bringt `AppSwitcher` und den Helfer `switcherLinks` (`lib-app-links`). Die App beschreibt die
+Produkte als Liste (`id`, `label`, `description`, `url`, `allowed`) und gibt
+`switcherLinks(apps, eigeneId)` an `AppSwitcher`; den Knopf neben das Logo in `brand` legen.
+
+- **Adressen nur aus der Konfiguration** (Umgebungsvariablen der App), nie fest im Code. Leer oder
+  ungültig (nur `https:`, lokal `http://localhost`) = Eintrag fehlt; bleibt keine andere App übrig,
+  zeigt der Umschalter nichts. So zeigt eine Test-Umgebung nie auf Produktion.
+- **`allowed`** entscheidet die App aus der Rolle der Person (z. B. Kunden sehen interne Produkte
+  nicht).
+- Andere Apps öffnen in einem **neuen Tab**, damit nichts verloren geht. Texte für andere Sprachen
+  über `label`, `currentLabel`, `newTabLabel`.
+
+Fertig, wenn der Knopf ohne eingetragene Adressen fehlt, mit Adressen neben dem Logo steht, die
+eigene App markiert ist und jeder andere Eintrag mit `target="_blank"` öffnet.

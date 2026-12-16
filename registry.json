@@ -96,6 +96,18 @@
       ]
     },
     {
+      "name": "lib-app-links",
+      "type": "registry:lib",
+      "title": "App-Links",
+      "description": "Einträge des App-Umschalters: eigene App markiert, andere nur mit gültiger Adresse und erlaubt.",
+      "files": [
+        {
+          "path": "src/lib/app-links.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:ui",
       "title": "Bewegung",
@@ -353,6 +365,23 @@
       "files": [
         {
           "path": "src/ui/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "app-switcher",
+      "type": "registry:ui",
+      "title": "AppSwitcher",
+      "description": "Knopf neben dem Logo, der die anderen Produkte in einem neuen Tab öffnet; unsichtbar ohne Adressen.",
+      "dependencies": ["lucide-react", "radix-ui"],
+      "registryDependencies": [
+        "Bagalut78/avanti-design/lib-app-links",
+        "Bagalut78/avanti-design/lib-cn"
+      ],
+      "files": [
+        {
+          "path": "src/ui/app-switcher.tsx",
           "type": "registry:ui"
         }
       ]

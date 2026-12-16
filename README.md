@@ -34,9 +34,9 @@ npx shadcn@latest add Bagalut78/avanti-design/<name>
 
 Die CLI liest `registry.json` direkt aus diesem Repo (Zweig `main`), kopiert die Dateien in die App
 und bringt Pakete und abhängige Bausteine mit. Namen: `avanti-theme`, `app-shell`, `sidebar`,
-`page-header`, `card`, `button`, `badge`, `chip`, `avatar`, `table`, `data-table`, `skeleton`,
+`app-switcher`, `page-header`, `card`, `button`, `badge`, `chip`, `avatar`, `table`, `data-table`, `skeleton`,
 `empty-state`, `kpi-tile`, `mini-charts`, `segmented`, `side-sheet`, `motion` und die Helfer
-`lib-cn`, `lib-result`, `lib-charts`, `lib-contrast`, `lib-nav`, `lib-table`. Vorbereitung und
+`lib-cn`, `lib-result`, `lib-charts`, `lib-contrast`, `lib-nav`, `lib-table`, `lib-app-links`. Vorbereitung und
 Reihenfolge stehen in [ANWENDEN.md](ANWENDEN.md).
 
 ## Befehle
